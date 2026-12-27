@@ -122,22 +122,22 @@ AI-RTC-Agent/
 └── content/         # Shared drop folder for uploaded CVs / reference docs (HR mode)
 ```
 
-### 1. Client ([client](file:///home/aloha-zkaria/AI-RTC-Agent/client))
+### 1. Client ([client](client))
 A React web interface that displays connection states, live transcription streams, and the AI conversational timeline.
 - **Core Tech**: React 18, Vite 5, native WebRTC `RTCPeerConnection` API, Socket.IO Client.
 - **Key Features**: Audio visualizer canvas, dynamic Socket.IO execution status indicators, auto-scrolling timeline, and turn-based microphone state controls.
 
-### 2. Server ([server](file:///home/aloha-zkaria/AI-RTC-Agent/server))
+### 2. Server ([server](server))
 An asynchronous high-throughput network engine built on `aiohttp` and `aiortc` that ingests audio streams.
 - **Core Tech**: `aiohttp`, `aiortc`, `webrtcvad`, Python `asyncio`.
 - **Key Features**: Inbound audio decimation (48kHz down to 16kHz for VAD evaluation), sliding speech detection window (1.0s silence boundary), and out-of-band transcription pushing over data channels.
 
-### 3. Agent ([agent](file:///home/aloha-zkaria/AI-RTC-Agent/agent))
+### 3. Agent ([agent](agent))
 The conversation brain that manages state routing, prompt generation, and LangGraph flow decisions.
 - **Core Tech**: LangGraph, LangChain, FastAPI, python-socketio, pypdf / python-docx (CV parsing).
 - **Key Features**: Classifies intent (WEB_SEARCH, GMAIL, CALENDAR, GENERAL), runs interactive command loops, coordinates MCP client calls, and broadcasts real-time socket events for tool execution. In `hr` mode it also parses uploaded CVs (`POST /api/cv/upload`) into a persistent per-user CV memory.
 
-### 4. FastMCP Server ([mcp_app](file:///home/aloha-zkaria/AI-RTC-Agent/mcp_app))
+### 4. FastMCP Server ([mcp_app](mcp_app))
 A decoupled server providing specialized local tools to the LLM.
 - **Core Tech**: FastMCP (Python), PyTorch + OpenAI Whisper, Google Calendar/Gmail OAuth APIs, DuckDuckGo Search API.
 - **Key Features**: Warm-boot preloaded Whisper model, Google SMTP and iCalendar generation, rate-limited outbound HTTP calls.
@@ -146,7 +146,7 @@ A decoupled server providing specialized local tools to the LLM.
 
 ## 🔒 Custom Dynamic API Key Authentication
 
-To secure communication between local microservices without relying on bulky databases or exposing static credentials, a **Dynamic Timestamp-based Zero-Shared-State Authentication Protocol** is implemented in [ApiKeyGenerator.py](file:///home/aloha-zkaria/AI-RTC-Agent/server/ApiKeyGenerator.py) and [Middleware.py](file:///home/aloha-zkaria/AI-RTC-Agent/mcp_app/core/Middleware.py).
+To secure communication between local microservices without relying on bulky databases or exposing static credentials, a **Dynamic Timestamp-based Zero-Shared-State Authentication Protocol** is implemented in [ApiKeyGenerator.py](server/ApiKeyGenerator.py) and [Middleware.py](mcp_app/core/Middleware.py).
 
 ### How It Works
 1. **Time-Locking**: Both the client and server calculate deterministic cryptographic prefixes based on the current Unix epoch timestamp divided by a 5-second interval.
@@ -194,7 +194,7 @@ A browser window will open. Select your Google account, click through the unveri
 
 ## 🚀 Development Quick Start
 
-Please refer to the comprehensive [DEVELOPMENT.md](file:///home/aloha-zkaria/AI-RTC-Agent/DEVELOPMENT.md) for full environmental configuration, installation processes, and testing instructions.
+Please refer to the comprehensive [DEVELOPMENT.md](DEVELOPMENT.md) for full environmental configuration, installation processes, and testing instructions.
 
 ### The Fast Path
 To run the full stack at once using our unified workspace script:
@@ -206,4 +206,4 @@ To run the full stack at once using our unified workspace script:
 
 ## 📄 License
 
-This repository is distributed under the **MIT License**. Check out the [LICENSE](file:///home/aloha-zkaria/AI-RTC-Agent/LICENSE) file for more details.
+This repository is distributed under the **MIT License**. Check out the [LICENSE](LICENSE) file for more details.
